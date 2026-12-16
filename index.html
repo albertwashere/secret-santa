@@ -6,7 +6,7 @@
 <title>Secret Santa</title>
 <meta name="claude:search" content="Secret Santa app in Romanian for a family group. The organizer adds the participants in a dashboard and shares one link; each person opens it, picks who they are and draws their own match in secret. Pine green and red festive design with a spinning draw and a gift box.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#0f4a37,#08261d);--card:light-dark(#fffaf3,#12352a);--ink:light-dark(#18221e,#f3f1ea);--snow:#fffaf3;--red:#e3263b;--red2:#b5162a;--gold:#f6c445;--mute:light-dark(#5d6b65,#a9b8b1);--line:light-dark(#e6ded2,#24503f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -52,12 +52,24 @@ header p{margin:8px 0 0;color:#cfe3da}
 .chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);color:var(--snow);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700}
 .chip button{min-height:34px;width:34px;padding:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff}
 .label{display:block;font-size:14px;font-weight:800;color:var(--mute);margin:0 0 6px}
-.extras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 18px}
+.extras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 18px;align-items:end}
 .err{color:var(--red);font-weight:700;margin:8px 0 0;min-height:1.5em}
 .share{margin-top:18px;border-top:2px dashed var(--line);padding-top:18px}
 .share .url{display:block;word-break:break-all;background:var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts .btn{flex:1}
+.prog{margin-top:18px;border-top:2px dashed var(--line);padding-top:18px}
+.prog h3{font:400 24px/1.1 "Bagel Fat One",Nunito,sans-serif;margin:0 0 8px}
+.list{list-style:none;margin:0 0 14px;padding:0}
+.list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.list button{flex:none;background:transparent;color:var(--ink);min-height:44px;padding:6px 10px;font-size:15px;text-decoration:underline}
+.list b{flex:1;text-align:right}
+.list span{flex:1}
+.prog .ghost{width:100%}
+dialog{border:0;border-radius:24px;padding:22px;max-width:min(420px,calc(100% - 32px));background:var(--card);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+dialog::backdrop{background:rgba(4,20,15,.7)}
+dialog h2{font-size:26px;margin-bottom:8px}
+dialog p{margin:0 0 18px}
 </style>
 <section id="dash" class="panel hide">
   <h2>Panoul organizatorului</h2>
@@ -79,24 +91,34 @@ header p{margin:8px 0 0;color:#cfe3da}
       <a class="ghost" id="openLink" href="#" style="display:inline-flex;align-items:center;justify-content:center;border-radius:14px;padding:10px 20px;font-weight:800;color:var(--ink);text-decoration:none;flex:1">Deschide</a>
     </div>
     <p class="note" style="margin-top:12px">Si tu intri tot pe link, ca toti ceilalti. Daca schimbi lista, genereaza un link nou si trimite-l din nou (cel vechi nu mai e valabil).</p>
+    <div class="prog">
+      <h3 id="prog" aria-live="polite"></h3>
+      <ul class="list" id="taken"></ul>
+      <button class="ghost" id="showPairs" type="button" aria-expanded="false">Arata perechile</button>
+      <ul class="list hide" id="pairs" style="margin-top:14px"></ul>
+    </div>
   </div>
 </section>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:6px 0 4px}
 .who{background:var(--bg);color:var(--snow);min-height:64px;font-size:19px;border-radius:16px}
+.who:disabled{background:var(--line);color:var(--mute);cursor:default}
+.who small{display:block;font-size:13px;font-weight:700}
+.warn{border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700}
 .who[aria-pressed=true]{background:var(--red);box-shadow:0 0 0 3px var(--gold)}
 </style>
 <section id="pick" class="panel hide">
   <h2>Cine esti?</h2>
   <p class="note">Alege-ti numele. Fii cinstit, Mosul vede tot! 🎅</p>
+  <p class="warn hide" id="pickMsg" role="alert"></p>
   <div class="grid" id="grid"></div>
   <button class="btn" id="iam" type="button" style="width:100%;margin-top:14px" disabled>Continua</button>
 </section>
 
 <style>
 .drawbox{text-align:center}
-.gift{display:block;margin:0 auto 8px;width:min(200px,55vw);height:auto}
+.gift{display:block;overflow:visible;margin:0 auto 8px;width:min(200px,55vw);height:auto}
 .lid{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 100%;transform-box:fill-box}
 .open .lid{transform:translate(0,-38px) rotate(-14deg)}
 .shake{animation:shake .35s ease-in-out infinite}
@@ -122,14 +144,29 @@ header p{margin:8px 0 0;color:#cfe3da}
   <p class="note" id="lead" style="margin:6px 0 4px">Apasa butonul ca sa tragi la sorti. Asigura-te ca nu se uita nimeni!</p>
   <div class="slot" id="slot" aria-live="polite"></div>
   <div class="meta" id="meta"></div>
+  <p class="err hide" id="drawErr" role="alert"></p>
   <button class="btn" id="go" type="button">Trage la sorti 🎲</button>
   <button class="small" id="back" type="button">Nu sunt eu, inapoi</button>
 </section>
 
 <section id="bad" class="panel hide">
-  <h2>Link invalid</h2>
-  <p class="note">Linkul pare incomplet. Cere-i organizatorului sa ti-l trimita din nou.</p>
+  <h2 id="badTitle"></h2>
+  <p class="note" id="badText"></p>
+  <button class="btn" id="retry" type="button" style="width:100%">Incearca din nou</button>
 </section>
+
+<section id="load" class="panel" aria-live="polite">
+  <p style="margin:0;text-align:center;font-weight:700">Se incarca...</p>
+</section>
+
+<dialog id="ask" aria-labelledby="askTitle" aria-describedby="askText">
+  <h2 id="askTitle"></h2>
+  <p id="askText"></p>
+  <form method="dialog" class="acts">
+    <button class="ghost" value="no">Renunta</button>
+    <button class="btn" id="askYes" value="yes"></button>
+  </form>
+</dialog>
 
 </main>
 
@@ -142,51 +179,128 @@ const store = {
   set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)) }catch(e){} }
 };
 
-/* group token: names + random seed, scrambled into letters/digits for the link */
-const XK = [83,97,110,116,97,50,54];
-const enc = o => { const b = new TextEncoder().encode(JSON.stringify(o)); return "g" + Array.from(b, (x,i) => (x ^ XK[i % XK.length]).toString(16).padStart(2,"0")).join("") };
-const dec = t => { try{ if(!/^g([0-9a-f]{2})+$/.test(t)) return null; const h = t.slice(1).match(/../g).map((x,i) => parseInt(x,16) ^ XK[i % XK.length]); return JSON.parse(new TextDecoder().decode(new Uint8Array(h))) }catch(e){ return null } };
-
-/* same seed -> same draw on every phone. One big circle: everyone gives to the next. */
-const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296 };
-const pairs = (names, seed) => {
-  const r = rng(seed), a = names.slice();
-  for(let i = a.length - 1; i > 0; i--){ const j = Math.floor(r() * (i + 1)); [a[i], a[j]] = [a[j], a[i]] }
-  const p = {}; a.forEach((n,i) => p[n] = a[(i + 1) % a.length]); return p;
+/* The draw happens on the server (api/group.js). The link only carries the group id. */
+const api = async (action, data = {}) => {
+  let res, body;
+  try{
+    res = await fetch("/api/group", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({action, ...data}), signal:AbortSignal.timeout(15000)});
+    body = await res.json();
+  }catch(e){ throw {code:"offline"} }
+  if(!res.ok) throw {code:body.error};
+  return body;
 };
+const says = e => e.code === "no_store" ? "Baza de date nu e conectata inca in Vercel." : e.code === "offline" ? "Nu merge conexiunea. Verifica internetul si incearca din nou." : "Ceva nu a mers. Incearca din nou.";
+const ask = (title, text, yes) => new Promise(done => {
+  const d = $("ask");
+  $("askTitle").textContent = title; $("askText").textContent = text; $("askYes").textContent = yes;
+  d.returnValue = "no";
+  d.addEventListener("close", () => done(d.returnValue === "yes"), {once:true});
+  d.showModal();
+});
 
-const views = ["dash","pick","draw","bad"];
+const views = ["dash","pick","draw","bad","load"];
 const view = v => views.forEach(x => $(x).classList.toggle("hide", x !== v));
+const showing = v => !$(v).classList.contains("hide");
+const problem = (title, text) => { $("badTitle").textContent = title; $("badText").textContent = text; view("bad") };
 
 /* ---------- organizer dashboard ---------- */
 let D = Object.assign({names:[], budget:"", when:""}, store.get("ss-dash") || {});
-const saveD = () => store.set("ss-dash", D);
-const linkFor = () => location.href.split("#")[0] + "#" + D.token;
+let live = null;   /* the group behind the current link, as the server knows it */
+let known = false; /* false until the server told us whether there is a link */
+const saveD = () => store.set("ss-dash", {names:D.names, budget:D.budget, when:D.when});
+const linkFor = () => location.href.split("#")[0] + "#" + live.id;
 
 function renderDash(){
   $("chips").innerHTML = D.names.map((n,i) => `<span class="chip">${esc(n)}<button type="button" data-del="${i}" aria-label="Sterge ${esc(n)}">✕</button></span>`).join("");
   $("count").textContent = D.names.length ? `Participanti: ${D.names.length}` : "Inca nu ai adaugat pe nimeni.";
-  $("budget").value = D.budget; $("when").value = D.when;
-  const ok = D.token && dec(D.token) && JSON.stringify(dec(D.token).n) === JSON.stringify(D.names);
-  $("share").classList.toggle("hide", !ok);
-  if(ok){ $("url").textContent = linkFor(); $("openLink").href = "#" + D.token }
+  if($("budget").value !== D.budget) $("budget").value = D.budget;
+  if($("when").value !== D.when) $("when").value = D.when;
+  $("share").classList.toggle("hide", !live);
+  if(live){ $("url").textContent = linkFor(); $("openLink").href = "#" + live.id; renderProgress() }
 }
-const changed = () => { saveD(); renderDash() };
+function renderProgress(){
+  $("prog").textContent = `${live.taken.length} din ${live.names.length} au tras`;
+  $("taken").innerHTML = live.taken.map(n => `<li><span>${esc(n)}</span><button type="button" data-free="${esc(n)}" aria-label="Deblocheaza ${esc(n)}">Deblocheaza</button></li>`).join("");
+}
+function hidePairs(){
+  $("pairs").classList.add("hide"); $("pairs").innerHTML = "";
+  $("showPairs").textContent = "Arata perechile"; $("showPairs").setAttribute("aria-expanded", "false");
+}
+async function loadDash(){ applyDash(await api("admin")) }
+function applyDash(g){
+  known = true; live = g.id ? g : null;
+  if(live){ D = {names:g.names.slice(), budget:g.budget, when:g.when}; saveD() }
+  else hidePairs();
+}
+async function refreshDash(){
+  if(!live || !showing("dash") || document.hidden || closing) return;
+  const before = live;
+  try{ const g = await api("admin"); if(!closing && live === before){ applyDash(g); renderDash() } }catch(e){}
+}
+setInterval(refreshDash, 20000);
 
-$("quick").addEventListener("submit", e => {
+/* Any change stops the current link. Resolves to false when the change must not happen. */
+let closing = null;
+const mayChange = () => closing ||= (async () => {
+  try{
+    if(!known || live){
+      await loadDash();
+      if(live && live.taken.length && !await ask("Schimbi lista?", `${live.taken.length} din ${live.names.length} au tras deja. Linkul trimis nu va mai merge si toti trag din nou.`, "Schimba")) return false;
+      if(live) await api("close");
+      live = null; hidePairs();
+    }
+    $("err").textContent = "";
+    return true;
+  }catch(e){
+    if(e.code === "no_store") return true;
+    $("err").textContent = says(e); return false;
+  }
+})().finally(() => closing = null);
+
+$("quick").addEventListener("submit", async e => {
   e.preventDefault();
   const v = $("newName").value.trim(); if(!v) return;
-  if(D.names.some(n => n.toLowerCase() === v.toLowerCase())){ $("err").textContent = `"${v}" e deja pe lista.`; return }
-  $("err").textContent = ""; D.names.push(v); $("newName").value = ""; changed(); $("newName").focus();
+  const dup = () => D.names.some(n => n.toLowerCase() === v.toLowerCase());
+  if(dup()){ $("err").textContent = `"${v}" e deja pe lista.`; return }
+  if(D.names.length >= 30){ $("err").textContent = "Poti adauga cel mult 30 de persoane."; return }
+  if(await mayChange() && !dup()){ D.names.push(v); saveD(); $("newName").value = "" }
+  renderDash(); $("newName").focus();
 });
-$("chips").addEventListener("click", e => { const i = e.target.dataset.del; if(i != null){ D.names.splice(+i, 1); changed() } });
-$("budget").addEventListener("input", e => { D.budget = e.target.value; D.token = null; saveD(); $("share").classList.add("hide") });
-$("when").addEventListener("input", e => { D.when = e.target.value; D.token = null; saveD(); $("share").classList.add("hide") });
-$("gen").addEventListener("click", () => {
+$("chips").addEventListener("click", async e => {
+  const i = e.target.dataset.del; if(i == null) return;
+  const name = D.names[+i];
+  if(await mayChange()){ D.names = D.names.filter(n => n !== name); saveD() }
+  renderDash();
+});
+for(const k of ["budget","when"]) $(k).addEventListener("input", async () => {
+  if(live || !known){ if(!await mayChange()){ renderDash(); return } }
+  D[k] = $(k).value; saveD(); renderDash();
+});
+$("gen").addEventListener("click", async () => {
   if(D.names.length < 3){ $("err").textContent = "Adauga cel putin 3 persoane."; return }
-  $("err").textContent = "";
-  D.token = enc({n:D.names, s:crypto.getRandomValues(new Uint32Array(1))[0], b:D.budget, w:D.when});
-  changed();
+  $("gen").disabled = true;
+  if(await mayChange()){
+    try{ live = await api("create", D); known = true; D.budget = live.budget; D.when = live.when; saveD(); hidePairs() }
+    catch(e){ $("err").textContent = says(e) }
+  }
+  $("gen").disabled = false;
+  renderDash();
+});
+$("taken").addEventListener("click", async e => {
+  const name = e.target.dataset.free; if(!name) return;
+  if(!await ask(`Deblochezi ${name}?`, "Numele poate fi ales din nou, cu acelasi rezultat. Pe telefonul care l-a folosit apare un mesaj ca a fost deblocat.", "Deblocheaza")) return;
+  try{ const {taken} = await api("unlock", {name}); if(live){ live.taken = taken; renderProgress() } }
+  catch(err){ $("err").textContent = says(err) }
+});
+$("showPairs").addEventListener("click", async () => {
+  if(showing("pairs")) return hidePairs();
+  if(!await ask("Arati perechile?", "Vei vedea cine cui ii face cadou, inclusiv cine iti face tie.", "Arata")) return;
+  try{
+    const {pairs} = await api("pairs");
+    $("pairs").innerHTML = pairs.map(([a,b]) => `<li><span>${esc(a)}</span> ii face cadou lui/ei <b>${esc(b)}</b></li>`).join("");
+    $("pairs").classList.remove("hide");
+    $("showPairs").textContent = "Ascunde perechile"; $("showPairs").setAttribute("aria-expanded", "true");
+  }catch(err){ $("err").textContent = says(err) }
 });
 $("copy").addEventListener("click", async e => {
   const b = e.currentTarget;
@@ -196,73 +310,113 @@ $("copy").addEventListener("click", async e => {
 });
 
 /* ---------- participant ---------- */
-let G = null, gkey = "", me = null, rolling = false;
+let G = null, gid = "", me = null, rolling = false;
+const key = () => "ss-me-" + gid;
 
-function startGroup(g, token){
-  G = g; gkey = "ss-me-" + token.slice(-16);
-  $("sub").textContent = "Alege-ti numele si trage la sorti";
-  const saved = store.get(gkey);
-  if(saved && G.n.includes(saved)){ me = saved; showDraw(true) }
-  else { me = null; renderPick(); view("pick") }
+/* Random token that proves to the server which phone drew a name. Saved before the draw, so a lost answer can be retried. */
+function myToken(){
+  const s = store.get(key()) || {};
+  if(!s.token){ s.token = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2,"0")).join(""); store.set(key(), s) }
+  return s.token;
 }
+async function openGroup(id, msg){
+  const saved = store.get(key()) || {};
+  let g;
+  try{ g = await api("status", {id, token:saved.token}) }
+  catch(e){
+    if(gid !== id) return;
+    if(e.code === "not_found"){ store.set(key(), null); return problem("Link invalid", "Linkul nu mai e valabil sau e incomplet. Cere-i organizatorului linkul nou.") }
+    if(saved.group && saved.me){ G = saved.group; me = saved.me.name; showDraw(); return reveal(saved.me.to) }
+    return problem("Nu s-a incarcat", says(e));
+  }
+  if(gid !== id) return;
+  G = g;
+  if(g.me){ me = g.me.name; remember(g.me); showDraw(); return reveal(g.me.to) }
+  if(saved.me) store.set(key(), {token:saved.token});
+  if(!g.names.includes(me) || g.taken.includes(me)) me = null;
+  if(!msg && (g.released || saved.me)) msg = "Organizatorul a deblocat numele ales pe acest telefon. Alege-l din nou ca sa-ti vezi rezultatul.";
+  if(!msg && g.taken.length === g.names.length) msg = "Toate numele au fost alese. Daca al tau e printre ele, cere-i organizatorului sa-l deblocheze.";
+  $("pickMsg").textContent = msg || ""; $("pickMsg").classList.toggle("hide", !msg);
+  renderPick(); view("pick");
+}
+const remember = m => store.set(key(), {token:myToken(), me:m, group:{names:G.names, taken:G.taken, budget:G.budget, when:G.when}});
+
 function renderPick(){
-  $("grid").innerHTML = G.n.map(n => `<button type="button" class="who" aria-pressed="${n === me}" data-who="${esc(n)}">${esc(n)}</button>`).join("");
+  $("grid").innerHTML = G.names.map(n => { const t = G.taken.includes(n); return `<button type="button" class="who" aria-pressed="${n === me}" data-who="${esc(n)}"${t ? " disabled" : ""}>${esc(n)}${t ? "<small>a tras deja</small>" : ""}</button>` }).join("");
   $("iam").disabled = !me;
   $("iam").textContent = me ? `Sunt ${me}` : "Continua";
 }
-$("grid").addEventListener("click", e => { const n = e.target.dataset.who; if(n){ me = n; renderPick() } });
-$("iam").addEventListener("click", () => { if(me) showDraw(false) });
+$("grid").addEventListener("click", e => { const b = e.target.closest("[data-who]"); if(b && !b.disabled){ me = b.dataset.who; renderPick() } });
+$("iam").addEventListener("click", () => { if(me) showDraw() });
 
-function showDraw(already){
+function buttons(on){ $("go").classList.toggle("hide", !on); $("back").classList.toggle("hide", !on) }
+function drawError(t){ $("drawErr").textContent = t; $("drawErr").classList.toggle("hide", !t) }
+function showDraw(){
   view("draw");
   $("hi").textContent = `Salut, ${me}!`;
-  $("meta").innerHTML = "";
+  $("meta").innerHTML = ""; drawError("");
   $("box").classList.remove("open","shake");
   $("slot").textContent = ""; $("slot").classList.remove("rolling");
-  $("go").classList.remove("hide"); $("back").classList.remove("hide");
+  buttons(true);
   $("lead").textContent = "Apasa butonul ca sa tragi la sorti. Asigura-te ca nu se uita nimeni!";
-  if(already) reveal(false);
 }
-$("back").addEventListener("click", () => { store.set(gkey, null); me = null; renderPick(); view("pick") });
+$("back").addEventListener("click", () => { me = null; view("load"); openGroup(gid) });
 
-function reveal(animate){
-  const target = pairs(G.n, G.s)[me];
-  const others = G.n.filter(n => n !== me);
-  const done = () => {
+function reveal(target){
+  rolling = false;
+  $("box").classList.remove("shake"); $("box").classList.add("open");
+  $("slot").classList.remove("rolling"); $("slot").removeAttribute("aria-busy"); $("slot").textContent = target;
+  $("lead").textContent = "Tu ii faci cadou lui/ei:";
+  const m = []; if(G.budget) m.push("Buget: " + G.budget); if(G.when) m.push("Cand: " + G.when);
+  $("meta").innerHTML = m.map(x => `<span>${esc(x)}</span>`).join("");
+  buttons(false); drawError("");
+}
+$("go").addEventListener("click", async () => {
+  if(rolling) return;
+  const id = gid;
+  rolling = true; buttons(false); drawError("");
+  $("box").classList.add("shake"); $("lead").textContent = "Se trage la sorti...";
+  let mine;
+  try{ mine = await api("claim", {id, name:me, token:myToken()}) }
+  catch(e){
     rolling = false;
-    store.set(gkey, me);
-    $("box").classList.remove("shake"); $("box").classList.add("open");
-    $("slot").classList.remove("rolling"); $("slot").textContent = target;
-    $("lead").textContent = "Tu ii faci cadou lui/ei:";
-    const m = []; if(G.b) m.push("Buget: " + G.b); if(G.w) m.push("Cand: " + G.w);
-    $("meta").innerHTML = m.map(x => `<span>${esc(x)}</span>`).join("");
-    $("go").classList.add("hide"); $("back").classList.add("hide");
-  };
-  if(!animate || matchMedia("(prefers-reduced-motion:reduce)").matches) return done();
-  rolling = true;
-  $("go").classList.add("hide"); $("back").classList.add("hide");
-  $("box").classList.add("shake"); $("slot").classList.add("rolling");
-  $("lead").textContent = "Se trage la sorti...";
+    if(gid !== id) return;
+    if(e.code === "taken") return openGroup(id, `${me} a fost ales deja pe alt telefon. Daca esti tu, cere-i organizatorului sa deblocheze numele.`);
+    if(e.code === "already_drew" || e.code === "not_found") return openGroup(id);
+    showDraw(); return drawError(says(e));
+  }
+  if(gid !== id){ rolling = false; return }
+  remember(mine);
+  if(matchMedia("(prefers-reduced-motion:reduce)").matches) return reveal(mine.to);
+  const others = G.names.filter(n => n !== me);
+  $("slot").classList.add("rolling"); $("slot").setAttribute("aria-busy", "true");
   let i = 0, delay = 60;
   const tick = () => {
+    if(gid !== id){ rolling = false; return }
     $("slot").textContent = others[i++ % others.length];
     delay *= 1.12;
-    delay < 420 ? setTimeout(tick, delay) : setTimeout(done, 300);
+    delay < 420 ? setTimeout(tick, delay) : setTimeout(() => gid === id ? reveal(mine.to) : rolling = false, 300);
   };
   tick();
-}
-$("go").addEventListener("click", () => { if(!rolling) reveal(true) });
+});
 
 /* ---------- boot ---------- */
 $("flakes").innerHTML = Array.from({length:26}, () => `<i style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*18}s;transform:scale(${.5+Math.random()})"></i>`).join("");
 
-const route = () => {
+const route = async () => {
   const t = location.hash.slice(1);
-  if(!t){ $("sub").textContent = "Ho ho ho! Cine ii face cadou cui?"; renderDash(); view("dash"); return }
-  const g = dec(t);
-  if(g && Array.isArray(g.n) && g.n.length >= 3 && Number.isFinite(g.s)) startGroup(g, t);
-  else view("bad");
+  gid = t; me = null; rolling = false; view("load");
+  if(!t){
+    $("sub").textContent = "Ho ho ho! Cine ii face cadou cui?"; $("err").textContent = "";
+    try{ await loadDash() }catch(e){ $("err").textContent = says(e); if(e.code === "no_store") known = true }
+    if(gid) return;
+    renderDash(); view("dash"); return;
+  }
+  $("sub").textContent = "Alege-ti numele si trage la sorti";
+  openGroup(t);
 };
+$("retry").addEventListener("click", route);
+document.addEventListener("visibilitychange", () => { if(document.hidden) return; refreshDash(); if(gid && showing("pick")) openGroup(gid) });
 addEventListener("hashchange", route);
 route();
 }

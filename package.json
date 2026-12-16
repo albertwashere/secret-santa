@@ -1,0 +1,5 @@
+{
+  "name": "secret-santa",
+  "private": true,
+  "type": "module"
+}
