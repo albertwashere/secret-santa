@@ -1,43 +1,60 @@
 <!DOCTYPE html>
-<html lang="ro">
+<html lang="ro" class="pasla">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Secret Santa</title>
-<meta name="claude:search" content="Secret Santa app in Romanian for a family group. The organizer adds the participants in a dashboard and shares one link; each person opens it, picks who they are and draws their own match in secret. Pine green and red festive design with a spinning draw and a gift box.">
+<meta name="description" content="Tragerea la sorti Secret Santa pentru familie: alege-ti numele si afla cui ii faci cadou.">
+<meta name="theme-color" content="#0a4a9c">
+<meta name="claude:search" content="Secret Santa app in Romanian for a family group. The organizer adds the participants in a dashboard and shares one link; each person opens it, picks who they are and draws their own match in secret. Felt toy Christmas design with a spinning draw and a gift box.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Sour+Gummy:wght@800&family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#0f4a37,#08261d);--card:light-dark(#fffaf3,#12352a);--ink:light-dark(#18221e,#f3f1ea);--snow:#fffaf3;--red:#e3263b;--red2:#b5162a;--gold:#f6c445;--mute:light-dark(#5d6b65,#a9b8b1);--line:light-dark(#e6ded2,#24503f)}
+/* Hallmark · v2.0.0 · genre: playful · shape: app screen · theme: custom, felt toy world (user's reference style) · scope: app · signature: Santa in his boxers, sent away before the draw */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5 · weakest: E, glossy buttons on a wool world */
+/* waive 80: the user asked for an illustrated background in this style · waive 38iii: the two-colour wordmark is the app's own mark · waive 24b: the app's existing spacing is kept */
+:root{color-scheme:light dark;
+--night:#040a1c;--night2:#08203a;--pine:#0f4a37;--card:light-dark(#fffaf3,#12352a);--ink:light-dark(#18221e,#f3f1ea);--snow:#fffaf3;--sub:#d5e2dc;--on-red:#fff;
+--red:#e3263b;--red2:#b5162a;--hot:light-dark(#d11f34,#ff8b95);--gold:#f6c445;--mute:light-dark(#5d6b65,#a9b8b1);--line:light-dark(#e6ded2,#24503f);--veil:rgba(255,255,255,.15);--scrim:rgba(3,8,22,.76);
+--shade:0 18px 40px rgba(0,0,0,.35);--shade-text:0 2px 14px rgba(3,8,22,.9);
+--display:"Bagel Fat One",Nunito,sans-serif;--body:Nunito,system-ui,sans-serif;--mono:ui-monospace,Menlo,monospace;
+--measure:480px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root.pasla{--umbra:rgba(20,10,10,.35);color-scheme:light;--night:#0b2146;--card:#fffaf3;--ink:#18221e;--mute:#5d6b65;--line:#e9e0d3;--hot:#c81e33;--r:24px}
+:root.pasla{--night:#0a4a9c;--display:"Sour Gummy",system-ui,sans-serif;--body:"Baloo 2",system-ui,sans-serif;--dw:800;--red:#c9264f;--red2:#a81a3f;--hot:#c9264f;--card:#fffaf2;--line:#f3e2dc;--mute:#5b5f82;--ink:#1b2a5c;--sub:#f2f6ff;--gold:#ffd34d;--pine:#a9dfc6;--rose:#ffb9cb;--lemon:#ffe08a;--blue:#1657b8;--fuzz:inset 0 0 0 10px #ffd3de,inset 0 0 24px 8px rgba(240,140,165,.35);--puff:inset 0 4px 6px rgba(255,255,255,.55),inset 0 -6px 10px rgba(60,20,60,.14),0 6px 12px rgba(20,30,80,.16)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--snow);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
-h1,h2{font-family:"Bagel Fat One",Nunito,sans-serif;font-weight:400;line-height:1.05;margin:0}
+html,body{overflow-x:clip}
+html{background:var(--night)}
+body{margin:0;color:var(--snow);font:17px/1.5 var(--body);min-height:100svh}
+h1,h2{font-family:var(--display);font-weight:400;line-height:1.05;margin:0;overflow-wrap:break-word;text-wrap:balance}
 button,input{font:inherit}
 button{cursor:pointer;border:0;border-radius:14px;min-height:48px;padding:10px 20px;font-weight:800}
-button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-.btn{background:var(--red);color:#fff}.btn:hover{background:var(--red2)}.btn:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn{background:var(--red);color:var(--on-red)}.btn:hover{background:var(--red2)}.btn:disabled{background:var(--line);color:var(--mute);cursor:not-allowed}button:not(:disabled):active{transform:translateY(1px)}
 .ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
-.wrap{max-width:640px;margin:0 auto;padding:12px 16px 48px;position:relative;z-index:1}
-.panel{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;box-shadow:0 18px 40px rgba(0,0,0,.25)}
+.wrap{max-width:var(--measure);margin:0 auto;padding:12px 16px 48px;position:relative;z-index:1}
+.panel{background:var(--card);color:var(--ink);border-radius:24px;padding:22px;box-shadow:var(--shade)}
 .panel h2{font-size:30px;margin-bottom:6px}
 .note{font-size:15px;color:var(--mute);margin:0 0 16px}
 .hide{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.flakes i{transform:translateY(var(--y))}}
 </style>
 </head>
 <body>
 
 <style>
-header{text-align:center;padding:28px 16px 12px;position:relative;z-index:1}
-header h1{font-size:clamp(40px,10vw,60px)}
+header{text-align:center;padding:28px 16px 12px;position:relative;z-index:1;text-shadow:var(--shade-text)}
+header h1{font-size:40px}
 header h1 b{color:var(--gold);font-weight:400}
-header p{margin:8px 0 0;color:#cfe3da}
-.flakes{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.flakes i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.5;animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(105vh)}}
+header p{margin:8px 0 0;color:var(--sub)}
+@media (min-width:900px){header{padding-top:48px}header h1{font-size:52px}}
+.scene,.flakes{position:fixed;inset:0;pointer-events:none;overflow:clip}
+.scene{background:linear-gradient(var(--night),var(--night2) 72%)}
+.flakes i{position:absolute;top:-12px;left:var(--x);width:var(--s);height:var(--s);border-radius:50% 46% 52% 48%;background:var(--snow);opacity:var(--o);animation:fall var(--t) linear var(--d) infinite}
+@keyframes fall{25%{transform:translate(14px,27svh)}50%{transform:translate(-6px,54svh)}75%{transform:translate(12px,81svh)}to{transform:translate(0,108svh)}}
 </style>
-<div class="flakes" id="flakes"></div>
+<div class="scene" aria-hidden="true"></div>
+<div class="flakes" id="flakes" aria-hidden="true"></div>
 <header>
   <h1>Secret <b>Santa</b></h1>
   <p id="sub">Ho ho ho! Cine ii face cadou cui?</p>
@@ -47,41 +64,63 @@ header p{margin:8px 0 0;color:#cfe3da}
 
 <style>
 .row{display:flex;gap:8px}
-.row input,.field input{flex:1;width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:transparent;color:var(--ink);font-size:16px}
+.row input{flex:1;width:100%;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:8px 12px;background:transparent;color:var(--ink);font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;min-height:20px}
-.chip{display:inline-flex;align-items:center;gap:4px;background:var(--bg);color:var(--snow);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700}
-.chip button{min-height:34px;width:34px;padding:0;border-radius:50%;background:rgba(255,255,255,.15);color:#fff}
+.chip{display:inline-flex;align-items:center;gap:4px;background:var(--pine);color:var(--snow);border-radius:999px;padding:4px 4px 4px 14px;font-weight:700}
+.chip button{min-height:34px;width:34px;padding:0;border-radius:50%;background:var(--veil);color:var(--snow)}
 .label{display:block;font-size:14px;font-weight:800;color:var(--mute);margin:0 0 6px}
-.extras{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin:16px 0 18px;align-items:end}
-.err{color:var(--red);font-weight:700;margin:8px 0 0;min-height:1.5em}
+#count{margin-bottom:16px}
+.err{color:var(--hot);font-weight:700;margin:8px 0 0;min-height:1.5em}
 .share{margin-top:18px;border-top:2px dashed var(--line);padding-top:18px}
-.share .url{display:block;word-break:break-all;background:var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
+.share .url{display:block;font-family:var(--mono);word-break:break-all;background:var(--line);border-radius:12px;padding:10px 12px;font-size:14px;margin:0 0 10px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts .btn{flex:1}
 .prog{margin-top:18px;border-top:2px dashed var(--line);padding-top:18px}
-.prog h3{font:400 24px/1.1 "Bagel Fat One",Nunito,sans-serif;margin:0 0 8px}
+.prog h3{font:400 24px/1.1 var(--display);margin:0 0 8px}
 .list{list-style:none;margin:0 0 14px;padding:0}
 .list li{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 .list button{flex:none;background:transparent;color:var(--ink);min-height:44px;padding:6px 10px;font-size:15px;text-decoration:underline}
 .list b{flex:1;text-align:right}
 .list span{flex:1}
 .prog .ghost{width:100%}
-dialog{border:0;border-radius:24px;padding:22px;max-width:min(420px,calc(100% - 32px));background:var(--card);color:var(--ink);box-shadow:0 18px 40px rgba(0,0,0,.4)}
-dialog::backdrop{background:rgba(4,20,15,.7)}
+dialog{border:0;border-radius:24px;padding:22px;max-width:min(420px,calc(100% - 32px));background:var(--card);color:var(--ink);box-shadow:var(--shade)}
+dialog::backdrop{background:var(--scrim)}
 dialog h2{font-size:26px;margin-bottom:8px}
 dialog p{margin:0 0 18px}
 </style>
+<style>
+.pin{position:relative;width:max-content;margin:20px auto 12px;display:flex;gap:12px}
+.pin input{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;padding:0;font-size:16px;cursor:text}
+.pin span{width:58px;height:66px;border-radius:20px;border:3px solid var(--line);background:var(--snow);display:grid;place-items:center}
+.pin span.on::after{content:"";width:16px;height:16px;border-radius:50%;background:var(--ink)}
+.pin input:focus~span.at{border-color:var(--gold);outline:3px solid var(--blue);outline-offset:1px}
+.pin.bad span{border-color:var(--hot)}
+#pin,#locked{text-align:center}#pin .btn,#locked .btn{width:100%}#pin .err{margin:0 0 8px}
+#pin .small,#locked .small{display:block;margin:10px auto 0;color:var(--mute);background:transparent;font-weight:700;text-decoration:underline;min-height:44px}
+</style>
+<section id="pin" class="panel hide">
+  <h2>Panoul organizatorului</h2>
+  <p class="note" style="margin:0">Scrie PIN-ul de organizator ca sa vezi lista si perechile.</p>
+  <form id="pinForm">
+    <div class="pin" id="pinBox"><input id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="PIN, 4 cifre" aria-describedby="pinErr"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></div>
+    <p class="err" id="pinErr" role="alert"></p>
+    <button class="btn" id="pinGo" type="submit" disabled>Intra in panou</button>
+  </form>
+  <button class="small toGroup" type="button">Nu sunt organizatorul, inapoi</button>
+</section>
+<section id="locked" class="panel hide">
+  <h2>Panou blocat</h2>
+  <p class="note" id="lockText" style="margin:8px 0 0"></p>
+  <button class="small toGroup" type="button">Inapoi la alegerea numelui</button>
+</section>
+
 <section id="dash" class="panel hide">
   <h2>Panoul organizatorului</h2>
   <p class="note">Adauga persoanele care participa, apoi genereaza linkul si trimite-l pe grupul familiei.</p>
   <form class="row" id="quick"><input id="newName" placeholder="Scrie un nume" aria-label="Nume nou" autocomplete="off"><button class="btn" type="submit">Adauga</button></form>
   <div class="chips" id="chips"></div>
   <span class="label" id="count"></span>
-  <div class="extras">
-    <label class="field"><span class="label">Buget (optional)</span><input id="budget" placeholder="ex. 150 lei"></label>
-    <label class="field"><span class="label">Ziua cadourilor (optional)</span><input id="when" placeholder="ex. 24 dec."></label>
-  </div>
-  <button class="btn" id="gen" type="button" style="width:100%">Genereaza linkul 🔗</button>
+  <button class="btn" id="gen" type="button" style="width:100%">Genereaza linkul</button>
   <p class="err" id="err"></p>
   <div class="share hide" id="share">
     <span class="label">Linkul pentru familie</span>
@@ -96,57 +135,52 @@ dialog p{margin:0 0 18px}
       <ul class="list" id="taken"></ul>
       <button class="ghost" id="showPairs" type="button" aria-expanded="false">Arata perechile</button>
       <ul class="list hide" id="pairs" style="margin-top:14px"></ul>
+      <button class="ghost" id="shuffle" type="button" style="margin-top:10px">Amesteca din nou</button>
+      <p class="note" id="shufNote" role="status" style="margin:10px 0 0"></p>
     </div>
   </div>
 </section>
 
 <style>
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:6px 0 4px}
-.who{background:var(--bg);color:var(--snow);min-height:64px;font-size:19px;border-radius:16px}
+.who{background:var(--pine);color:var(--snow);min-height:64px;font-size:19px;border-radius:16px}
 .who:disabled{background:var(--line);color:var(--mute);cursor:default}
 .who small{display:block;font-size:13px;font-weight:700}
-.warn{border:2px solid var(--gold);border-radius:12px;padding:10px 12px;margin:0 0 14px;font-weight:700}
 .who[aria-pressed=true]{background:var(--red);box-shadow:0 0 0 3px var(--gold)}
 </style>
 <section id="pick" class="panel hide">
   <h2>Cine esti?</h2>
-  <p class="note">Alege-ti numele. Fii cinstit, Mosul vede tot! 🎅</p>
-  <p class="warn hide" id="pickMsg" role="alert"></p>
+  <p class="note">Alege-ti numele. Fii cinstit, Mosul vede tot!</p>
   <div class="grid" id="grid"></div>
   <button class="btn" id="iam" type="button" style="width:100%;margin-top:14px" disabled>Continua</button>
 </section>
 
 <style>
 .drawbox{text-align:center}
-.gift{display:block;overflow:visible;margin:0 auto 8px;width:min(200px,55vw);height:auto}
-.lid{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 100%;transform-box:fill-box}
-.open .lid{transform:translate(0,-38px) rotate(-14deg)}
+.gift{position:relative;margin:-18px auto 8px;width:min(210px,55vw);aspect-ratio:800/860}
+.gift img{position:absolute;inset:0;width:100%;height:100%}
+.lid{transition:transform .6s cubic-bezier(.3,1.4,.5,1);transform-origin:50% 52%}
+.open .lid{transform:translate(0,-16%) rotate(-12deg)}
 .shake{animation:shake .35s ease-in-out infinite}
 @keyframes shake{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
-.slot{font-family:"Bagel Fat One",Nunito,sans-serif;font-size:clamp(36px,10vw,54px);line-height:1.1;color:var(--red);min-height:1.2em;margin:4px 0 8px;overflow-wrap:anywhere}
+.slot{font-family:var(--display);font-size:40px;line-height:1.1;color:var(--hot);min-height:1.2em;margin:4px 0 8px;overflow-wrap:anywhere}
 .slot.rolling{color:var(--mute)}
-.meta{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:6px 0 16px}
-.meta span{background:var(--line);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
 .drawbox .btn{width:100%}
 .small{background:transparent;color:var(--mute);min-height:44px;font-weight:700;text-decoration:underline;margin-top:8px}
 </style>
 <section id="draw" class="panel drawbox hide">
-  <svg class="gift" id="box" viewBox="0 0 200 190" aria-hidden="true">
-    <rect x="28" y="78" width="144" height="104" rx="8" fill="#e3263b"/>
-    <rect x="90" y="78" width="20" height="104" fill="#f6c445"/>
-    <g class="lid">
-      <rect x="18" y="56" width="164" height="30" rx="7" fill="#c51d31"/>
-      <rect x="90" y="56" width="20" height="30" fill="#f6c445"/>
-      <path d="M100 56 C70 20 46 36 64 52 C72 58 88 58 100 56Z M100 56 C130 20 154 36 136 52 C128 58 112 58 100 56Z" fill="#f6c445"/>
-    </g>
-  </svg>
+  <div class="gift" id="box" aria-hidden="true"><img class="shut" src="/img/pasla/cutie.webp" alt="" width="640" height="640"><img class="lidoff" src="/img/pasla/deschisa.webp" alt="" width="640" height="640"></div>
   <h2 id="hi" style="font-size:28px"></h2>
   <p class="note" id="lead" style="margin:6px 0 4px">Apasa butonul ca sa tragi la sorti. Asigura-te ca nu se uita nimeni!</p>
   <div class="slot" id="slot" aria-live="polite"></div>
-  <div class="meta" id="meta"></div>
   <p class="err hide" id="drawErr" role="alert"></p>
-  <button class="btn" id="go" type="button">Trage la sorti 🎲</button>
+  <button class="btn" id="go" type="button">Trage la sorti</button>
   <button class="small" id="back" type="button">Nu sunt eu, inapoi</button>
+  <div class="mos hide" id="mos">
+    <p class="vorba" id="vorba">Mi-ai vazut pantalonii?</p>
+    <img src="/img/pasla/mos.webp" alt="Mos Craciun cu haina rosie si chiloti cu acadele, cu mainile in solduri">
+    <button class="btn" id="pleaca" type="button" aria-describedby="vorba">Pleaca de aici!</button>
+  </div>
 </section>
 
 <section id="bad" class="panel hide">
@@ -156,7 +190,7 @@ dialog p{margin:0 0 18px}
 </section>
 
 <section id="load" class="panel" aria-live="polite">
-  <p style="margin:0;text-align:center;font-weight:700">Se incarca...</p>
+  <p style="margin:0;text-align:center;font-weight:700">Se incarca…</p>
 </section>
 
 <dialog id="ask" aria-labelledby="askTitle" aria-describedby="askText">
@@ -169,6 +203,72 @@ dialog p{margin:0 0 18px}
 </dialog>
 
 </main>
+
+<style>
+/* Fluffy 3D scene, phone and monitor */
+html.pasla .scene{background:var(--night) url(/img/pasla/telefon.webp) 50% 100%/cover no-repeat}
+html.pasla .flakes i{box-shadow:0 0 6px var(--snow)}
+html.pasla h1,html.pasla h2,html.pasla .prog h3{font-weight:var(--dw)}
+.gift{width:min(230px,60vw);aspect-ratio:1;margin:-8px auto 4px}
+.gift img{transition:opacity .25s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.gift .lidoff{transform:scale(1.2);transform-origin:50% 91.5%}
+.gift:not(.open) .lidoff{opacity:0;transform:scale(1)}.gift.open .shut{opacity:0}
+.gift.open{margin-top:20px}
+/* Santa, in front of the card */
+#draw{position:relative}
+#draw>:not(.mos){transition:opacity .5s .25s}#draw>[inert]{opacity:0;transition:none}
+#draw .note{text-wrap:balance}
+.mos{position:absolute;z-index:3;left:-12px;right:-12px;top:-20px;display:flex;flex-direction:column;align-items:center;text-align:center;animation:mosin .7s cubic-bezier(.3,1.3,.5,1) backwards;transition:transform .9s cubic-bezier(.6,-.25,.7,.6)}
+.mos img{display:block;width:auto;height:auto;max-width:min(350px,88vw);max-height:calc(100svh - 270px);filter:drop-shadow(0 18px 18px var(--umbra))}
+.mos .vorba{position:relative;margin:0 0 10px;background:var(--snow);color:var(--ink);border-radius:20px;padding:10px 18px;font-weight:700;box-shadow:0 6px 18px var(--umbra)}
+.mos .vorba::after{content:"";position:absolute;left:50%;bottom:-8px;width:18px;height:18px;margin-left:-9px;background:inherit;transform:rotate(45deg);border-radius:3px}
+.mos .btn{position:relative;width:min(300px,80%);margin-top:-76px;min-height:60px;font-size:20px}
+.mos.gone{transform:translateX(110vw) rotate(12deg)}
+@keyframes mosin{from{transform:translateY(60px) scale(.7);opacity:0}}
+
+/* 4 · Bomboana: Sour Gummy, felt toy world, candy-coloured names */
+@media (min-width:700px) and (min-aspect-ratio:1/1){html.pasla .scene{background-image:url(/img/pasla/monitor.webp)}}
+html.pasla body{font-weight:500;font-size:18px}
+html.pasla header{text-shadow:0 2px 10px var(--night)}
+html.pasla header h1{font-size:min(50px,13.4vw)}html.pasla header h1 b{font-weight:800}
+html.pasla .flakes i:nth-child(3n){background:var(--rose)}
+html.pasla .panel{border-radius:44px;padding:30px 28px;box-shadow:var(--fuzz),var(--shade)}
+html.pasla .panel h2{font-size:34px}html.pasla .note{font-size:17px}
+html.pasla .btn,html.pasla .ghost,html.pasla .who{border-radius:999px!important}
+html.pasla .btn{min-height:60px;font-size:20px;font-weight:700;box-shadow:var(--puff)}
+html.pasla .who{min-height:64px;font-size:21px;font-weight:700;color:var(--ink);box-shadow:var(--puff)}
+html.pasla .who:nth-child(3n+2){background:var(--rose)}html.pasla .who:nth-child(3n){background:var(--lemon)}
+html.pasla .who:disabled{background:var(--line);color:var(--mute);box-shadow:none}
+html.pasla .who[aria-pressed=true]{background:var(--blue);color:var(--snow);box-shadow:var(--puff),0 0 0 4px var(--gold)}
+html.pasla .btn:disabled{background:var(--line);box-shadow:none}
+html.pasla .chip{color:var(--ink)}html.pasla .chip:nth-child(3n+2){background:var(--rose)}html.pasla .chip:nth-child(3n){background:var(--lemon)}
+html.pasla .chip button{background:transparent;color:var(--ink)}
+html.pasla .row input{border-radius:999px;padding:8px 18px;background:var(--snow)}
+html.pasla .gift .lidoff{transform:none}html.pasla .gift.open{margin-top:-8px}html.pasla .gift{width:min(250px,64vw)}
+html.pasla .slot{font-weight:800;font-size:54px}
+html.pasla #pick h2{text-align:center;margin-bottom:10px}html.pasla #pick .note{display:none}
+html.pasla .slot:empty{min-height:0;margin:0}
+/* Santa leans in from the bottom right, over the card and the gift */
+html.pasla #draw>[inert]{opacity:1}html.pasla #draw>#go[inert],html.pasla #draw>#back[inert]{display:none}
+/* Draw, Santa and result: no title, the card keeps one place from start to finish */
+html.pasla body:has(#draw:not(.hide)) header{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+html.pasla #draw{padding:32px 24px 22px;margin-top:clamp(8px,10svh,84px)}
+html.pasla #draw .gift{margin:0 auto 24px}html.pasla #draw .gift.open{margin:0 auto 16px}
+html.pasla #draw .gift.open~#hi{display:none}
+html.pasla #draw .note{margin:12px 0 0!important}html.pasla #draw .gift.open~.note{margin:0!important;font-size:16px}
+html.pasla #draw .slot:not(:empty){margin:8px 0 10px;font-size:48px}
+html.pasla #draw #go{margin-top:24px}html.pasla #draw .small{margin-top:14px;font-size:17px}
+html.pasla .mos{position:fixed;inset:auto 0 0;height:497px;display:block;pointer-events:none;--w:343px}
+html.pasla .mos .vorba{display:none}
+html.pasla .mos img{position:absolute;top:0;left:calc(50% - 63px);width:var(--w);max-width:none;max-height:none}
+html.pasla .mos .btn{position:absolute;bottom:max(28px,env(safe-area-inset-bottom));left:50%;width:300px;margin:0 0 0 -150px;pointer-events:auto}
+@media (min-height:760px){html.pasla .mos .btn{bottom:57px}}
+@media (max-height:620px){html.pasla .mos{height:400px;--w:290px}}
+@media (min-width:700px){html.pasla .mos{height:min(600px,72svh);--w:min(430px,52svh)}html.pasla .mos img{left:50%}html.pasla .mos .btn{margin-left:calc(var(--w)/2 - 150px)}html.pasla #pick,html.pasla #draw{max-width:358px;margin-inline:auto}html.pasla #draw{margin-top:min(13svh,108px)}}
+html.pasla .prog h3{font-family:var(--body)}
+html.pasla .acts .btn{font-size:18px;padding-inline:12px;white-space:nowrap}
+@media (min-width:900px){html.pasla header h1{font-size:56px}html.pasla header{padding-top:32px}}
+</style>
 
 <script>
 {
@@ -186,10 +286,13 @@ const api = async (action, data = {}) => {
     res = await fetch("/api/group", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({action, ...data}), signal:AbortSignal.timeout(15000)});
     body = await res.json();
   }catch(e){ throw {code:"offline"} }
-  if(!res.ok) throw {code:body.error};
+  if(!res.ok){
+    if(body.error === "pin" && !gid) askPin();
+    throw {...body, code:body.error};
+  }
   return body;
 };
-const says = e => e.code === "no_store" ? "Baza de date nu e conectata inca in Vercel." : e.code === "offline" ? "Nu merge conexiunea. Verifica internetul si incearca din nou." : "Ceva nu a mers. Incearca din nou.";
+const says = e => e.code === "no_pin" ? "PIN-ul de organizator nu e setat inca in Vercel." : e.code === "no_store" ? "Baza de date nu e conectata inca in Vercel." : e.code === "offline" ? "Nu merge conexiunea. Verifica internetul si incearca din nou." : "Ceva nu a mers. Incearca din nou.";
 const ask = (title, text, yes) => new Promise(done => {
   const d = $("ask");
   $("askTitle").textContent = title; $("askText").textContent = text; $("askYes").textContent = yes;
@@ -198,23 +301,47 @@ const ask = (title, text, yes) => new Promise(done => {
   d.showModal();
 });
 
-const views = ["dash","pick","draw","bad","load"];
+const views = ["pin","locked","dash","pick","draw","bad","load"];
 const view = v => views.forEach(x => $(x).classList.toggle("hide", x !== v));
 const showing = v => !$(v).classList.contains("hide");
 const problem = (title, text) => { $("badTitle").textContent = title; $("badText").textContent = text; view("bad") };
 
+/* ---------- organizer PIN ---------- */
+const drawPin = () => { const n = $("pinIn").value.length; $("pinBox").querySelectorAll("span").forEach((s, i) => { s.classList.toggle("on", i < n); s.classList.toggle("at", i === Math.min(n, 3)) }); $("pinGo").disabled = n !== 4 };
+const pinError = t => { $("pinErr").textContent = t; $("pinBox").classList.toggle("bad", !!t); $("pinIn").setAttribute("aria-invalid", !!t) };
+function askPin(){
+  document.querySelectorAll(".toGroup").forEach(b => b.classList.toggle("hide", !store.get("ss-last")));
+  if(showing("pin") || showing("locked")) return;
+  if($("ask").open) $("ask").close("no");
+  hidePairs(); $("pinIn").value = ""; pinError(""); drawPin(); view("pin"); $("pinIn").focus({preventScroll:true});
+}
+$("pinIn").addEventListener("input", () => { $("pinIn").value = $("pinIn").value.replace(/\D/g, "").slice(0, 4); pinError(""); drawPin() });
+$("pinForm").addEventListener("submit", async e => {
+  e.preventDefault();
+  const pin = $("pinIn").value; if(pin.length !== 4 || $("pinGo").disabled) return;
+  $("pinGo").disabled = true;
+  try{ await api("pin", {pin}); $("pinIn").value = ""; if(!gid) await route() }
+  catch(err){
+    $("pinIn").value = ""; drawPin();
+    if(err.code === "locked"){
+      $("lockText").textContent = `Prea multe incercari cu PIN gresit. Incearca din nou peste ${err.minutes === 1 ? "un minut" : err.minutes + " minute"}. Linkul familiei merge in continuare.`;
+      return view("locked");
+    }
+    pinError(err.code === "wrong_pin" ? `PIN gresit. Mai ai ${err.left === 1 ? "o incercare" : err.left + " incercari"}.` : says(err)); $("pinIn").focus();
+  }
+});
+document.querySelectorAll(".toGroup").forEach(b => b.addEventListener("click", () => location.hash = store.get("ss-last")));
+
 /* ---------- organizer dashboard ---------- */
-let D = Object.assign({names:[], budget:"", when:""}, store.get("ss-dash") || {});
+let D = Object.assign({names:[]}, store.get("ss-dash") || {});
 let live = null;   /* the group behind the current link, as the server knows it */
 let known = false; /* false until the server told us whether there is a link */
-const saveD = () => store.set("ss-dash", {names:D.names, budget:D.budget, when:D.when});
+const saveD = () => store.set("ss-dash", {names:D.names});
 const linkFor = () => location.href.split("#")[0] + "#" + live.id;
 
 function renderDash(){
   $("chips").innerHTML = D.names.map((n,i) => `<span class="chip">${esc(n)}<button type="button" data-del="${i}" aria-label="Sterge ${esc(n)}">✕</button></span>`).join("");
   $("count").textContent = D.names.length ? `Participanti: ${D.names.length}` : "Inca nu ai adaugat pe nimeni.";
-  if($("budget").value !== D.budget) $("budget").value = D.budget;
-  if($("when").value !== D.when) $("when").value = D.when;
   $("share").classList.toggle("hide", !live);
   if(live){ $("url").textContent = linkFor(); $("openLink").href = "#" + live.id; renderProgress() }
 }
@@ -222,14 +349,16 @@ function renderProgress(){
   $("prog").textContent = `${live.taken.length} din ${live.names.length} au tras`;
   $("taken").innerHTML = live.taken.map(n => `<li><span>${esc(n)}</span><button type="button" data-free="${esc(n)}" aria-label="Deblocheaza ${esc(n)}">Deblocheaza</button></li>`).join("");
 }
+const renderPairs = pairs => $("pairs").innerHTML = pairs.map(([a,b]) => `<li><span>${esc(a)}</span> ii face cadou lui/ei <b>${esc(b)}</b></li>`).join("");
 function hidePairs(){
+  $("shufNote").textContent = "";
   $("pairs").classList.add("hide"); $("pairs").innerHTML = "";
   $("showPairs").textContent = "Arata perechile"; $("showPairs").setAttribute("aria-expanded", "false");
 }
 async function loadDash(){ applyDash(await api("admin")) }
 function applyDash(g){
   known = true; live = g.id ? g : null;
-  if(live){ D = {names:g.names.slice(), budget:g.budget, when:g.when}; saveD() }
+  if(live){ D = {names:g.names.slice()}; saveD() }
   else hidePairs();
 }
 async function refreshDash(){
@@ -252,7 +381,7 @@ const mayChange = () => closing ||= (async () => {
     $("err").textContent = "";
     return true;
   }catch(e){
-    if(e.code === "no_store") return true;
+    if(e.code === "no_store" || e.code === "no_pin") return true;
     $("err").textContent = says(e); return false;
   }
 })().finally(() => closing = null);
@@ -272,15 +401,11 @@ $("chips").addEventListener("click", async e => {
   if(await mayChange()){ D.names = D.names.filter(n => n !== name); saveD() }
   renderDash();
 });
-for(const k of ["budget","when"]) $(k).addEventListener("input", async () => {
-  if(live || !known){ if(!await mayChange()){ renderDash(); return } }
-  D[k] = $(k).value; saveD(); renderDash();
-});
 $("gen").addEventListener("click", async () => {
   if(D.names.length < 3){ $("err").textContent = "Adauga cel putin 3 persoane."; return }
   $("gen").disabled = true;
   if(await mayChange()){
-    try{ live = await api("create", D); known = true; D.budget = live.budget; D.when = live.when; saveD(); hidePairs() }
+    try{ live = await api("create", D); known = true; saveD(); hidePairs() }
     catch(e){ $("err").textContent = says(e) }
   }
   $("gen").disabled = false;
@@ -297,10 +422,21 @@ $("showPairs").addEventListener("click", async () => {
   if(!await ask("Arati perechile?", "Vei vedea cine cui ii face cadou, inclusiv cine iti face tie.", "Arata")) return;
   try{
     const {pairs} = await api("pairs");
-    $("pairs").innerHTML = pairs.map(([a,b]) => `<li><span>${esc(a)}</span> ii face cadou lui/ei <b>${esc(b)}</b></li>`).join("");
+    renderPairs(pairs);
     $("pairs").classList.remove("hide");
     $("showPairs").textContent = "Ascunde perechile"; $("showPairs").setAttribute("aria-expanded", "true");
   }catch(err){ $("err").textContent = says(err) }
+});
+$("shuffle").addEventListener("click", async () => {
+  const n = live.taken.length, show = showing("pairs");
+  if(!await ask("Amesteci din nou?", n ? `${n} din ${live.names.length} au tras deja. Se fac perechi noi, iar ei trebuie sa traga din nou pe acelasi link.` : "Se fac perechi noi. Linkul ramane acelasi.", "Amesteca")) return;
+  $("shuffle").disabled = true; $("shufNote").textContent = "";
+  try{
+    const r = await api("reshuffle", {show});
+    live.taken = r.taken; renderProgress(); if(r.pairs) renderPairs(r.pairs);
+    $("shufNote").textContent = n ? "Gata, perechile sunt noi. Spune-le celor care au tras deja sa intre din nou pe link." : "Gata, perechile sunt noi.";
+  }catch(err){ $("shufNote").textContent = says(err) }
+  $("shuffle").disabled = false;
 });
 $("copy").addEventListener("click", async e => {
   const b = e.currentTarget;
@@ -319,7 +455,7 @@ function myToken(){
   if(!s.token){ s.token = Array.from(crypto.getRandomValues(new Uint8Array(16)), x => x.toString(16).padStart(2,"0")).join(""); store.set(key(), s) }
   return s.token;
 }
-async function openGroup(id, msg){
+async function openGroup(id){
   const saved = store.get(key()) || {};
   let g;
   try{ g = await api("status", {id, token:saved.token}) }
@@ -330,16 +466,14 @@ async function openGroup(id, msg){
     return problem("Nu s-a incarcat", says(e));
   }
   if(gid !== id) return;
-  G = g;
+  G = g; store.set("ss-last", id);
   if(g.me){ me = g.me.name; remember(g.me); showDraw(); return reveal(g.me.to) }
   if(saved.me) store.set(key(), {token:saved.token});
   if(!g.names.includes(me) || g.taken.includes(me)) me = null;
-  if(!msg && (g.released || saved.me)) msg = "Organizatorul a deblocat numele ales pe acest telefon. Alege-l din nou ca sa-ti vezi rezultatul.";
-  if(!msg && g.taken.length === g.names.length) msg = "Toate numele au fost alese. Daca al tau e printre ele, cere-i organizatorului sa-l deblocheze.";
-  $("pickMsg").textContent = msg || ""; $("pickMsg").classList.toggle("hide", !msg);
+  /* Unlocked, reshuffled or taken in the meantime: the list simply shows who is still free. */
   renderPick(); view("pick");
 }
-const remember = m => store.set(key(), {token:myToken(), me:m, group:{names:G.names, taken:G.taken, budget:G.budget, when:G.when}});
+const remember = m => store.set(key(), {token:myToken(), me:m, group:{names:G.names, taken:G.taken}});
 
 function renderPick(){
   $("grid").innerHTML = G.names.map(n => { const t = G.taken.includes(n); return `<button type="button" class="who" aria-pressed="${n === me}" data-who="${esc(n)}"${t ? " disabled" : ""}>${esc(n)}${t ? "<small>a tras deja</small>" : ""}</button>` }).join("");
@@ -347,14 +481,25 @@ function renderPick(){
   $("iam").textContent = me ? `Sunt ${me}` : "Continua";
 }
 $("grid").addEventListener("click", e => { const b = e.target.closest("[data-who]"); if(b && !b.disabled){ me = b.dataset.who; renderPick() } });
-$("iam").addEventListener("click", () => { if(me) showDraw() });
+$("iam").addEventListener("click", () => { if(me){ showDraw(); mosIn() } });
+
+/* Santa blocks the card until he is sent away. The card behind him is inert, so the keyboard meets him first too. */
+const behind = on => { for(const el of $("draw").children) if(el.id !== "mos") el.inert = on };
+function mosIn(){ $("mos").classList.remove("hide","gone"); behind(true); $("pleaca").focus({preventScroll:true}); scrollTo(0, 0) }
+function mosOut(){ $("mos").classList.add("hide"); $("mos").classList.remove("gone"); behind(false) }
+$("pleaca").addEventListener("click", () => {
+  if($("mos").classList.contains("gone")) return;
+  $("mos").classList.add("gone"); behind(false); $("go").focus({preventScroll:true});
+  setTimeout(() => { if($("mos").classList.contains("gone")) mosOut() }, matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 950);
+});
 
 function buttons(on){ $("go").classList.toggle("hide", !on); $("back").classList.toggle("hide", !on) }
 function drawError(t){ $("drawErr").textContent = t; $("drawErr").classList.toggle("hide", !t) }
 function showDraw(){
+  mosOut();
   view("draw");
   $("hi").textContent = `Salut, ${me}!`;
-  $("meta").innerHTML = ""; drawError("");
+  drawError("");
   $("box").classList.remove("open","shake");
   $("slot").textContent = ""; $("slot").classList.remove("rolling");
   buttons(true);
@@ -367,22 +512,19 @@ function reveal(target){
   $("box").classList.remove("shake"); $("box").classList.add("open");
   $("slot").classList.remove("rolling"); $("slot").removeAttribute("aria-busy"); $("slot").textContent = target;
   $("lead").textContent = "Tu ii faci cadou lui/ei:";
-  const m = []; if(G.budget) m.push("Buget: " + G.budget); if(G.when) m.push("Cand: " + G.when);
-  $("meta").innerHTML = m.map(x => `<span>${esc(x)}</span>`).join("");
   buttons(false); drawError("");
 }
 $("go").addEventListener("click", async () => {
   if(rolling) return;
   const id = gid;
   rolling = true; buttons(false); drawError("");
-  $("box").classList.add("shake"); $("lead").textContent = "Se trage la sorti...";
+  $("box").classList.add("shake"); $("lead").textContent = "Se trage la sorti…";
   let mine;
   try{ mine = await api("claim", {id, name:me, token:myToken()}) }
   catch(e){
     rolling = false;
     if(gid !== id) return;
-    if(e.code === "taken") return openGroup(id, `${me} a fost ales deja pe alt telefon. Daca esti tu, cere-i organizatorului sa deblocheze numele.`);
-    if(e.code === "already_drew" || e.code === "not_found") return openGroup(id);
+    if(["taken","reshuffled","already_drew","not_found"].includes(e.code)) return openGroup(id);
     showDraw(); return drawError(says(e));
   }
   if(gid !== id){ rolling = false; return }
@@ -401,14 +543,14 @@ $("go").addEventListener("click", async () => {
 });
 
 /* ---------- boot ---------- */
-$("flakes").innerHTML = Array.from({length:26}, () => `<i style="left:${Math.random()*100}%;animation-duration:${8+Math.random()*10}s;animation-delay:${-Math.random()*18}s;transform:scale(${.5+Math.random()})"></i>`).join("");
+$("flakes").innerHTML = Array.from({length:44}, () => { const z = Math.random(); return `<i style="--x:${(Math.random()*100).toFixed(1)}%;--y:${(Math.random()*100).toFixed(0)}svh;--s:${(3+z*z*8).toFixed(1)}px;--o:${(.45+z*.5).toFixed(2)};--t:${(20-z*10).toFixed(1)}s;--d:${(-Math.random()*20).toFixed(1)}s"></i>` }).join("");
 
 const route = async () => {
   const t = location.hash.slice(1);
   gid = t; me = null; rolling = false; view("load");
   if(!t){
     $("sub").textContent = "Ho ho ho! Cine ii face cadou cui?"; $("err").textContent = "";
-    try{ await loadDash() }catch(e){ $("err").textContent = says(e); if(e.code === "no_store") known = true }
+    try{ await loadDash() }catch(e){ $("err").textContent = says(e); if(e.code === "pin") return; if(e.code === "no_store" || e.code === "no_pin") known = true }
     if(gid) return;
     renderDash(); view("dash"); return;
   }
@@ -416,7 +558,7 @@ const route = async () => {
   openGroup(t);
 };
 $("retry").addEventListener("click", route);
-document.addEventListener("visibilitychange", () => { if(document.hidden) return; refreshDash(); if(gid && showing("pick")) openGroup(gid) });
+document.addEventListener("visibilitychange", () => { if(document.hidden) return; refreshDash(); if(gid && !rolling && (showing("pick") || $("box").classList.contains("open"))) openGroup(gid) });
 addEventListener("hashchange", route);
 route();
 }
